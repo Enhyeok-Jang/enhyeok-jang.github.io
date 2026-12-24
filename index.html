@@ -715,7 +715,8 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
             }
 
             if (dotted) {
-                attrs["stroke-dasharray"] = "0.8 2.4";
+                attrs["stroke-dasharray"] = "0.5 2.8";
+                attrs["stroke-width"] = "1.4";
             }
 
             svg.append(make("path", attrs));
@@ -868,7 +869,7 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
         // Gauss – Gerling – Plücker – Klein
 
         branch("gauss", "gerling", {
-            turn: 0.85,
+            turn: 0.5,
             offset: 0.15
         });
 
