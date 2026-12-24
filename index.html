@@ -273,13 +273,11 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
 }
 
 #academic-genealogy .genealogy-diagram {
+    position: relative;
     width: 100%;
     min-width: 650px;
-    position: relative;
-    margin-top: 16px;
-    margin-bottom: 16px;
-    font-size: 0.85rem;
-    line-height: 1.4;
+    margin: 16px 0;
+    line-height: 1;
 }
 
 #academic-genealogy .genealogy-lines {
@@ -296,11 +294,14 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
 #academic-genealogy .genealogy-person {
     position: absolute;
     box-sizing: border-box;
-    padding: 8px 6px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 4px;
+    border: 1px solid var(--line, currentColor);
+    border-radius: 3px;
     text-align: center;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     scroll-margin-top: 80px;
 }
 
@@ -313,28 +314,25 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
 }
 
 #academic-genealogy .genealogy-person.self {
-    background: var(--soft);
+    background: var(--soft, rgba(128, 128, 128, 0.12));
     border: 1.5px solid currentColor;
 }
 
-#academic-genealogy .genealogy-name {
-    font-weight: 600;
-}
-
-#academic-genealogy .genealogy-institution {
-    font-size: 0.78rem;
-    margin-top: 3px;
-}
-
-#academic-genealogy .genealogy-year {
-    font-size: 0.78rem;
-    margin-top: 2px;
+#academic-genealogy .genealogy-label {
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1.1;
+    transform-origin: center;
     font-variant-numeric: tabular-nums;
+}
+
+#academic-genealogy .genealogy-name {
+    font-weight: 700;
 }
 
 #academic-genealogy .genealogy-edge {
     stroke: currentColor;
-    stroke-width: 1.3;
+    stroke-width: 1;
     fill: none;
     stroke-linejoin: round;
     stroke-linecap: round;
@@ -357,255 +355,188 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
     const people = root.querySelector(".genealogy-people");
     const svg = root.querySelector(".genealogy-lines");
 
+    // Name / Institution / Year / X / Row / Width
+    // Coordinates follow the LaTeX TikZ diagram.
+
     const data = {
         copernicus: [
             "Nicolaus Copernicus",
-            "Università degli Studi di Ferrara",
-            "1503"
+            "U. Ferrara", "1503",
+            11.65, 0, 4.45
         ],
         brahe: [
             "Tycho Brahe",
-            "Universität Wittenberg",
-            "1565"
+            "U. Wittenberg", "1565",
+            11.65, 1, 4.45
         ],
         kepler: [
             "Johannes Kepler",
-            "Tübinger Stift",
-            "1591"
+            "Tübinger Stift", "1591",
+            11.65, 2, 4.45
         ],
         huygens: [
             "Christiaan Huygens",
-            "Université d’Angers",
-            "1655"
+            "U. Angers", "1655",
+            7, 3, 4.45
         ],
         leibniz: [
             "Gottfried Wilhelm Leibniz",
-            "Universität Altdorf",
-            "1666–1667"
+            "U. Altdorf", "1666–1667",
+            7, 4, 4.45
         ],
         jacobb: [
             "Jacob Bernoulli",
-            "Universität Basel",
-            "1684"
+            "U. Basel", "1684",
+            7, 5, 4.45
         ],
         johannb: [
             "Johann Bernoulli",
-            "Universität Basel",
-            "1694"
+            "U. Basel", "1694",
+            7, 6, 4.45
+        ],
+        dalembert: [
+            "Jean Le Rond d'Alembert",
+            "Collège Mazarin", "1735",
+            2.35, 7, 4.45
         ],
         euler: [
             "Leonhard Euler",
-            "Universität Basel",
-            "1726"
-        ],
-        dalembert: [
-            "Jean Le Rond d’Alembert",
-            "Collège Mazarin",
-            "1735"
-        ],
-        lagrange: [
-            "Joseph Louis Lagrange",
-            "Università di Torino",
-            "1754"
+            "U. Basel", "1726",
+            7, 7, 4.45
         ],
         laplace: [
             "Pierre-Simon Laplace",
-            "Université de Caen",
-            "1769"
+            "U. Caen", "1769",
+            2.35, 8, 4.45
         ],
-        fourier: [
-            "Jean-Baptiste Joseph Fourier",
-            "École Normale Supérieure",
-            "1795"
-        ],
-        gauss: [
-            "Carl Friedrich Gauss",
-            "Universität Helmstedt",
-            "1799"
+        lagrange: [
+            "Joseph Louis Lagrange",
+            "U. Torino", "1754",
+            7, 8, 4.45
         ],
         poisson: [
             "Siméon Denis Poisson",
-            "École Polytechnique",
-            "1800"
+            "École Polytechnique", "1800",
+            2.35, 9, 4.45
         ],
-        bessel: [
-            "Friedrich Wilhelm Bessel",
-            "Georg-August-Universität Göttingen",
-            "1811"
+        fourier: [
+            "Jean-Baptiste Joseph Fourier",
+            "ENS", "1795",
+            7, 9, 4.45
+        ],
+        gauss: [
+            "Carl Friedrich Gauss",
+            "U. Helmstedt", "1799",
+            11.65, 9, 4.45
         ],
         gerling: [
             "Christian Ludwig Gerling",
-            "Georg-August-Universität Göttingen",
-            "1812"
+            "U. Göttingen", "1812",
+            7, 10, 4.45
+        ],
+        bessel: [
+            "Friedrich Wilhelm Bessel",
+            "U. Göttingen", "1811",
+            11.65, 10, 4.45
         ],
         plucker: [
             "Julius Plücker",
-            "Philipps-Universität Marburg",
-            "1823"
+            "U. Marburg", "1823",
+            7, 11, 4.45
         ],
         scherk: [
             "Heinrich Ferdinand Scherk",
-            "Universität Berlin",
-            "1823"
+            "U. Berlin", "1823",
+            11.65, 11, 4.45
         ],
         dirichlet: [
             "Gustav Peter Lejeune Dirichlet",
-            "Rheinische Friedrich-Wilhelms-Universität Bonn",
-            "1827"
+            "U. Bonn", "1827",
+            2.35, 12, 4.45
         ],
         kummer: [
             "Ernst Eduard Kummer",
-            "Universität Halle-Wittenberg",
-            "1831"
-        ],
-        schwarz: [
-            "Karl Hermann Amandus Schwarz",
-            "Universität Berlin",
-            "1864"
+            "U. Halle-Wittenberg", "1831",
+            11.65, 12, 4.45
         ],
         klein: [
             "Christian Felix Klein",
-            "Rheinische Friedrich-Wilhelms-Universität Bonn",
-            "1868"
+            "U. Bonn", "1868",
+            7, 13, 4.45
+        ],
+        schwarz: [
+            "Karl Hermann Amandus Schwarz",
+            "U. Berlin", "1864",
+            11.65, 13, 4.45
         ],
         lindemann: [
             "Carl Louis Ferdinand von Lindemann",
-            "Friedrich-Alexander-Universität Erlangen-Nürnberg",
-            "1873"
+            "U. Erlangen-Nürnberg", "1873",
+            3.55, 14, 6.25
         ],
         sommerfeld: [
             "Arnold Johannes Wilhelm Sommerfeld",
-            "Albertus-Universität Königsberg",
-            "1891"
+            "U. Königsberg", "1891",
+            3.55, 15, 6.25
         ],
         fejer: [
             "Lipót Fejér",
-            "University of Budapest",
-            "1902"
+            "U. Budapest", "1902",
+            10.45, 15, 6.25
         ],
         epstein: [
             "Paul Sophus Epstein",
-            "Ludwig-Maximilians-Universität München",
-            "1914"
+            "LMU München", "1914",
+            3.55, 16, 6.25
         ],
         hrobertson: [
             "Howard Percy Robertson",
-            "California Institute of Technology",
-            "1925"
+            "Caltech", "1925",
+            3.55, 17, 6.25
         ],
         vonneumann: [
             "John von Neumann",
-            "University of Budapest",
-            "1926"
+            "U. Budapest", "1926",
+            10.45, 17, 6.25
         ],
         taub: [
             "Abraham Haskel Taub",
-            "Princeton University",
-            "1935"
+            "Princeton", "1935",
+            3.55, 18, 6.25
         ],
         jrobertson: [
             "James Evans Robertson",
-            "University of Illinois Urbana-Champaign",
-            "1952"
+            "UIUC", "1952",
+            3.55, 19, 6.25
         ],
         gillies: [
             "Donald Bruce Gillies",
-            "Princeton University",
-            "1953"
+            "Princeton", "1953",
+            10.45, 19, 6.25
         ],
         ercegovac: [
             "Miloš Dragutin Ercegovac",
-            "University of Illinois Urbana-Champaign",
-            "1975"
+            "UIUC", "1975",
+            7, 20, 6.25
         ],
         gaudiot: [
             "Jean-Luc Gaudiot",
-            "University of California, Los Angeles",
-            "1982"
+            "UCLA", "1982",
+            7, 21, 6.25
         ],
         ro: [
             "Won Woo Ro",
-            "University of Southern California",
-            "2004"
+            "USC", "2004",
+            7, 22, 6.25
         ],
         jang: [
             "Enhyeok Jang",
-            "Yonsei University",
-            "2027"
+            "Yonsei U.", "2027",
+            7, 23, 6.25
         ]
     };
 
-    const rows = [
-        [["copernicus", 2]],
-        [["brahe", 2]],
-        [["kepler", 2]],
-        [["huygens", 1]],
-        [["leibniz", 1]],
-        [["jacobb", 1]],
-        [["johannb", 1]],
-        [["dalembert", 0], ["euler", 1]],
-        [["laplace", 0], ["lagrange", 1]],
-        [["poisson", 0], ["fourier", 1], ["gauss", 2]],
-        [["gerling", 1], ["bessel", 2]],
-        [["plucker", 1], ["scherk", 2]],
-        [["dirichlet", 0], ["kummer", 2]],
-        [["klein", 1], ["schwarz", 2]],
-        [["lindemann", 0]],
-        [["sommerfeld", 0], ["fejer", 1]],
-        [["epstein", 0]],
-        [["hrobertson", 0], ["vonneumann", 1]],
-        [["taub", 0]],
-        [["jrobertson", 0], ["gillies", 1]],
-        [["ercegovac", 0.5]],
-        [["gaudiot", 0.5]],
-        [["ro", 0.5]],
-        [["jang", 0.5]]
-    ];
-
-    const edges = [
-        ["copernicus", "brahe"],
-        ["brahe", "kepler"],
-        ["kepler", "gauss"],
-
-        ["huygens", "leibniz"],
-        ["leibniz", "jacobb"],
-        ["jacobb", "johannb"],
-        ["johannb", "euler"],
-        ["euler", "lagrange"],
-        ["lagrange", "fourier"],
-
-        ["leibniz", "dalembert"],
-        ["dalembert", "laplace"],
-        ["laplace", "poisson"],
-        ["lagrange", "poisson"],
-        ["poisson", "dirichlet"],
-        ["fourier", "dirichlet"],
-        ["dirichlet", "klein"],
-
-        ["gauss", "gerling"],
-        ["gerling", "plucker"],
-        ["plucker", "klein"],
-        ["klein", "lindemann"],
-        ["lindemann", "sommerfeld"],
-        ["sommerfeld", "epstein"],
-        ["epstein", "hrobertson"],
-        ["hrobertson", "taub"],
-        ["taub", "jrobertson"],
-        ["jrobertson", "ercegovac"],
-
-        ["gauss", "bessel"],
-        ["bessel", "scherk"],
-        ["scherk", "kummer"],
-        ["kummer", "schwarz"],
-        ["schwarz", "fejer"],
-        ["fejer", "vonneumann"],
-        ["vonneumann", "gillies"],
-        ["gillies", "ercegovac"],
-
-        ["ercegovac", "gaudiot"],
-        ["gaudiot", "ro"],
-        ["ro", "jang"]
-    ];
+    // Preserve existing hyperlinks from the CV text.
 
     const anchors = {
         ro: "ancestor-won-woo-ro",
@@ -620,57 +551,60 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
         gauss: "ancestor-carl-friedrich-gauss"
     };
 
-    const main = new Set(
-        rows.slice(9).flat().map(a => a[0])
-            .filter(id => !["poisson", "fourier", "dirichlet"].includes(id))
-    );
+    const main = new Set([
+        "gauss", "gerling", "bessel",
+        "plucker", "scherk", "kummer",
+        "klein", "schwarz", "lindemann",
+        "sommerfeld", "fejer", "epstein",
+        "hrobertson", "vonneumann", "taub",
+        "jrobertson", "gillies", "ercegovac",
+        "gaudiot", "ro", "jang"
+    ]);
 
     const pivot = new Set([
-        "gauss",
-        "klein",
-        "ercegovac",
-        "vonneumann"
+        "gauss", "klein", "vonneumann", "ercegovac"
     ]);
 
     const elements = {};
 
-    for (const row of rows) {
-        for (const [id] of row) {
-            const [name, institution, year] = data[id];
+    for (const [id, entry] of Object.entries(data)) {
+        const [name, institution, year] = entry;
 
-            const el = document.createElement("div");
+        const el = document.createElement("div");
 
-            el.className =
-                "genealogy-person" +
-                (main.has(id) ? " main" : "") +
-                (pivot.has(id) ? " pivot" : "") +
-                (id === "jang" ? " self" : "");
+        el.className =
+            "genealogy-person" +
+            (main.has(id) ? " main" : "") +
+            (pivot.has(id) ? " pivot" : "") +
+            (id === "jang" ? " self" : "");
 
-            el.id = anchors[id] || (
-                "ancestor-" +
-                name.normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "")
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "")
-            );
+        el.id = anchors[id] || (
+            "ancestor-" +
+            name.normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "")
+        );
 
-            const a = document.createElement("div");
-            a.className = "genealogy-name";
-            a.textContent = name;
+        const label = document.createElement("span");
+        label.className = "genealogy-label";
 
-            const b = document.createElement("div");
-            b.className = "genealogy-institution";
-            b.textContent = institution;
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "genealogy-name";
+        nameSpan.textContent = name;
 
-            const c = document.createElement("div");
-            c.className = "genealogy-year";
-            c.textContent = year;
+        label.append(
+            nameSpan,
+            document.createTextNode(
+                " / " + institution + " / " + year
+            )
+        );
 
-            el.append(a, b, c);
-            people.append(el);
-            elements[id] = el;
-        }
+        el.append(label);
+        people.append(el);
+
+        elements[id] = { el, label };
     }
 
     const ns = "http://www.w3.org/2000/svg";
@@ -686,88 +620,20 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
     }
 
     function render() {
-        const w = Math.floor(stage.clientWidth);
+        const w = stage.clientWidth;
 
         if (!w) return;
 
-        const margin = 23;
-        const gutter = 17;
+        const scale = w / 14;
 
-        const colw = (w - 2 * margin - 2 * gutter) / 3;
+        // Match the compact proportions of the TikZ figure.
 
-        const topCenters = [
-            margin + colw / 2,
-            w / 2,
-            w - margin - colw / 2
-        ];
-
-        const lowerWidth = Math.min(
-            310, (w - 2 * margin - 2 * gutter) / 2
-        );
-
-        const lowCenters = [
-            w * 0.25 + 4,
-            w * 0.75 - 4
-        ];
+        const rowStep = 0.66 * scale;
+        const nodeHeight = 0.36 * scale;
+        const fontSize = 0.2293 * scale;
+        const height = 24 * rowStep;
 
         const p = {};
-        const rowBounds = [];
-
-        let y = 4;
-
-        rows.forEach((row, index) => {
-            const specs = row.map(([id, col]) => {
-                let width = index < 14
-                    ? colw
-                    : lowerWidth;
-
-                const center = index < 14
-                    ? topCenters[col]
-                    : (col === 0.5 ? w / 2 : lowCenters[col]);
-
-                if (index >= 14 && col === 0.5) {
-                    width = Math.min(320, w - 2 * margin);
-                }
-
-                const el = elements[id];
-
-                el.style.width = width + "px";
-                el.style.left = (center - width / 2) + "px";
-                el.style.top = y + "px";
-
-                return {
-                    id,
-                    el,
-                    center,
-                    width,
-                    height: el.offsetHeight
-                };
-            });
-
-            const h = Math.max(...specs.map(s => s.height));
-
-            for (const s of specs) {
-                const top = y + (h - s.height) / 2;
-
-                s.el.style.top = top + "px";
-
-                p[s.id] = {
-                    x: s.center,
-                    y: top,
-                    bot: top + s.height,
-                    row: index
-                };
-            }
-
-            rowBounds.push({
-                top: y,
-                bottom: y + h
-            });
-
-            y += h + ([0, 4, 12].includes(index) ? 54 : 34);
-        });
-
-        const height = y - 28;
 
         stage.style.height = height + "px";
 
@@ -776,29 +642,64 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
             "0 0 " + w + " " + height
         );
 
+        for (const [id, entry] of Object.entries(data)) {
+            const [, , , x, row, width] = entry;
+            const { el, label } = elements[id];
+
+            const cx = x * scale;
+            const cy = (row + 0.5) * rowStep;
+            const bw = width * scale;
+
+            el.style.left = (cx - bw / 2) + "px";
+            el.style.top = (cy - nodeHeight / 2) + "px";
+            el.style.width = bw + "px";
+            el.style.height = nodeHeight + "px";
+            el.style.fontSize = fontSize + "px";
+
+            label.style.transform = "none";
+
+            // Shrink only labels that exceed their box width.
+            // All names, institutions and years stay on one line.
+
+            const available = bw - 8;
+            const required = label.getBoundingClientRect().width;
+
+            if (required > available) {
+                label.style.transform =
+                    "scale(" + available / required + ")";
+            }
+
+            p[id] = {
+                x: cx,
+                top: cy - nodeHeight / 2,
+                bottom: cy + nodeHeight / 2,
+                row: row
+            };
+        }
+
         svg.replaceChildren();
 
         const defs = make("defs");
 
         const marker = make("marker", {
             id: "academic-genealogy-arrow",
-            markerWidth: 7,
-            markerHeight: 7,
+            markerWidth: 6,
+            markerHeight: 4.5,
             refX: 6,
-            refY: 3.5,
+            refY: 2.25,
             orient: "auto",
             markerUnits: "userSpaceOnUse"
         });
 
         marker.append(make("path", {
-            d: "M 0 0 L 6 3.5 L 0 7 Z",
+            d: "M 0 0 L 6 2.25 L 0 4.5 Z",
             fill: "currentColor"
         }));
 
         defs.append(marker);
         svg.append(defs);
 
-        function line(points, arrow = true) {
+        function line(points, arrow = true, dotted = false) {
             const d = points.map((pt, i) =>
                 (i ? "L" : "M") + pt[0] + " " + pt[1]
             ).join(" ");
@@ -813,91 +714,202 @@ EEE4473: Embedded System Lab., Spring, 2022.</p>
                     "url(#academic-genealogy-arrow)";
             }
 
+            if (dotted) {
+                attrs["stroke-dasharray"] = "0.8 2.4";
+            }
+
             svg.append(make("path", attrs));
         }
 
-        function elided(points, i) {
-            const [x, y1] = points[i];
-            const [, y2] = points[i + 1];
-            const cy = (y1 + y2) / 2;
+        function omitted(points, segment, position = 0.5) {
+            const a = points[segment];
+            const b = points[segment + 1];
+
+            const dx = b[0] - a[0];
+            const dy = b[1] - a[1];
+            const length = Math.hypot(dx, dy);
+
+            if (length < 18) {
+                line(points);
+                return;
+            }
+
+            const ux = dx / length;
+            const uy = dy / length;
+
+            const cx = a[0] + dx * position;
+            const cy = a[1] + dy * position;
+
+            const gap = 8;
 
             line([
-                ...points.slice(0, i + 1),
-                [x, cy - 10]
+                ...points.slice(0, segment + 1),
+                [cx - ux * gap, cy - uy * gap]
             ], false);
 
-            for (const dy of [-6, 0, 6]) {
+            for (const offset of [-4, 0, 4]) {
                 svg.append(make("circle", {
-                    cx: x,
-                    cy: cy + dy,
-                    r: 1.65,
+                    cx: cx + ux * offset,
+                    cy: cy + uy * offset,
+                    r: 1.1,
                     fill: "currentColor"
                 }));
             }
 
             line([
-                [x, cy + 10],
-                ...points.slice(i + 1)
+                [cx + ux * gap, cy + uy * gap],
+                ...points.slice(segment + 1)
             ]);
         }
 
-        for (const [a, b] of edges) {
+        function vertical(a, b, options = {}) {
             const s = p[a];
             const t = p[b];
-            const end = t.y - 1;
-
-            if (s.x === t.x) {
-                const points = [
-                    [s.x, s.bot],
-                    [t.x, end]
-                ];
-
-                if (
-                    a === "copernicus" ||
-                    a === "kepler" ||
-                    (a === "leibniz" && b === "jacobb")
-                ) {
-                    elided(points, 0);
-                } else {
-                    line(points);
-                }
-
-                continue;
-            }
-
-            let mid = rowBounds[s.row].bottom + 17;
-
-            if (a === "fourier" && b === "dirichlet") {
-                mid = rowBounds[s.row].bottom + 9;
-            }
-
-            if (a === "gauss" && b === "gerling") {
-                mid = rowBounds[s.row].bottom + 25;
-            }
-
-            if (a === "leibniz" && b === "dalembert") {
-                mid = rowBounds[s.row].bottom + 8;
-            }
-
-            if (a === "dirichlet" && b === "klein") {
-                mid = rowBounds[s.row].bottom + 34;
-            }
 
             const points = [
-                [s.x, s.bot],
-                [s.x, mid],
-                [t.x, mid],
-                [t.x, end]
+                [s.x, s.bottom],
+                [t.x, t.top]
             ];
 
-            if (a === "leibniz" && b === "dalembert") {
-                elided(points, 2);
-            } else if (a === "dirichlet" && b === "klein") {
-                elided(points, 0);
+            if (options.omit) {
+                omitted(
+                    points, 0,
+                    options.position ?? 0.5
+                );
+            } else {
+                line(points, true, options.dotted ?? false);
+            }
+        }
+
+        function branch(a, b, options = {}) {
+            const s = p[a];
+            const t = p[b];
+
+            const gap = rowStep - nodeHeight;
+            const mid = s.bottom +
+                gap * (options.turn ?? 0.5);
+
+            const tx = t.x +
+                (options.offset ?? 0) * scale;
+
+            const points = [
+                [s.x, s.bottom],
+                [s.x, mid],
+                [tx, mid],
+                [tx, t.top]
+            ];
+
+            if (options.omit !== undefined) {
+                omitted(
+                    points,
+                    options.omit,
+                    options.position ?? 0.5
+                );
             } else {
                 line(points);
             }
         }
+
+        // Copernicus – Brahe – Kepler – Gauss
+
+        vertical("copernicus", "brahe", {
+            dotted: true
+        });
+
+        vertical("brahe", "kepler");
+
+        vertical("kepler", "gauss", {
+            omit: true,
+            position: 0.37
+        });
+
+        // Huygens – Leibniz – Bernoulli – Euler
+
+        vertical("huygens", "leibniz");
+
+        vertical("leibniz", "jacobb", {
+            dotted: true
+        });
+
+        vertical("jacobb", "johannb");
+        vertical("johannb", "euler");
+        vertical("euler", "lagrange");
+        vertical("lagrange", "fourier");
+
+        // d'Alembert – Laplace – Poisson – Dirichlet
+
+        branch("leibniz", "dalembert", {
+            turn: 0.43,
+            omit: 2,
+            position: 0.37
+        });
+
+        vertical("dalembert", "laplace");
+        vertical("laplace", "poisson");
+
+        branch("lagrange", "poisson", {
+            turn: 0.5,
+            offset: 0.19
+        });
+
+        vertical("poisson", "dirichlet");
+
+        branch("fourier", "dirichlet", {
+            turn: 0.15,
+            offset: 0.19
+        });
+
+        branch("dirichlet", "klein", {
+            turn: 0.5,
+            offset: -0.19,
+            omit: 1
+        });
+
+        // Gauss – Gerling – Plücker – Klein
+
+        branch("gauss", "gerling", {
+            turn: 0.85,
+            offset: 0.15
+        });
+
+        vertical("gerling", "plucker");
+        vertical("plucker", "klein");
+
+        // Klein – Lindemann – Sommerfeld – Epstein
+
+        branch("klein", "lindemann");
+
+        vertical("lindemann", "sommerfeld");
+        vertical("sommerfeld", "epstein");
+        vertical("epstein", "hrobertson");
+        vertical("hrobertson", "taub");
+        vertical("taub", "jrobertson");
+
+        branch("jrobertson", "ercegovac", {
+            offset: -0.24
+        });
+
+        // Gauss – Bessel – Scherk – Kummer – Schwarz
+
+        vertical("gauss", "bessel");
+        vertical("bessel", "scherk");
+        vertical("scherk", "kummer");
+        vertical("kummer", "schwarz");
+
+        branch("schwarz", "fejer");
+
+        vertical("fejer", "vonneumann");
+        vertical("vonneumann", "gillies");
+
+        branch("gillies", "ercegovac", {
+            offset: 0.24
+        });
+
+        // Ercegovac – Gaudiot – Ro – Jang
+
+        vertical("ercegovac", "gaudiot");
+        vertical("gaudiot", "ro");
+        vertical("ro", "jang");
     }
 
     const observer = new ResizeObserver(render);
