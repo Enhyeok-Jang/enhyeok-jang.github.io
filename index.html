@@ -409,22 +409,26 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     const data = {
         copernicus: ["Nicolaus Copernicus", "Ferrara", "1503", 11.65, 0, 4.45],
         rheticus: ["Georg Joachim Rheticus", "Wittenberg", "1536", 11.65, 1, 4.45],
+        steinmetz: ["Moritz Valentin Steinmetz", "Leipzig", "1567", 7.0, 2, 4.45],
+        meurer: ["Christoph Meurer", "Leipzig", "1582", 7.0, 3, 4.45],
+        muller: ["Philipp Müller", "Leipzig", "1604", 7.0, 4, 4.45],
+        weigel: ["Erhard Weigel", "Leipzig", "1650", 7.0, 7, 4.45],
         peucer: ["Caspar Peucer", "Wittenberg", "1545", 11.65, 2, 4.45],
         brahe: ["Tycho Brahe", "Wittenberg", "1565", 11.65, 3, 4.45],
         kepler: ["Johannes Kepler", "Tübinger Stift", "1591", 11.65, 4, 4.45],
         rhode: ["Ambrosius Rhode", "Wittenberg", "1610", 11.65, 5, 4.45],
         notnagel: ["Christoph Notnagel", "Wittenberg", "1630", 11.65, 6, 4.45],
-        toussain: ["Jacques Toussain", "Paris", "1521", 7.0, 1, 4.45],
-        turnebe: ["Adrien Turnèbe", "Collège de France", "1532", 7.0, 2, 4.45],
-        scaliger: ["Joseph Justus Scaliger", "Collège de France", "1563", 7.0, 3, 4.45],
-        erpenius: ["Thomas Erpenius", "Leiden", "1608", 7.0, 4, 4.45],
-        golius: ["Jacobus Golius", "Leiden", "1612, 1621", 7.0, 5, 4.45],
-        schooten: ["Frans van Schooten Jr.", "Leiden", "1635", 7.0, 6, 4.45],
-        huygens: ["Christiaan Huygens", "Angers", "1655", 7.0, 7, 4.45],
+        toussain: ["Jacques Toussain", "Paris", "1521", 2.35, 1, 4.45],
+        turnebe: ["Adrien Turnèbe", "Collège de France", "1532", 2.35, 2, 4.45],
+        scaliger: ["Joseph Justus Scaliger", "Collège de France", "1563", 2.35, 3, 4.45],
+        erpenius: ["Thomas Erpenius", "Leiden", "1608", 2.35, 4, 4.45],
+        golius: ["Jacobus Golius", "Leiden", "1612, 1621", 2.35, 5, 4.45],
+        schooten: ["Frans van Schooten Jr.", "Leiden", "1635", 2.35, 6, 4.45],
+        huygens: ["Christiaan Huygens", "Angers", "1655", 2.35, 7, 4.45],
         quenstedt: ["Johannes Andreas Quenstedt", "Wittenberg", "1650", 11.65, 7, 4.45],
         leibniz: ["Gottfried Wilhelm Leibniz", "Altdorf", "1666–1667", 7.0, 8, 4.45],
         walther: ["Michael Walther der Jüngere", "Wittenberg", "1659", 11.65, 8, 4.45],
-        malebranche: ["Nicolas Malebranche", "La Marche", "1656", 7, 9, 4.45],
+        malebranche: ["Nicolas Malebranche", "La Marche", "1656", 2.35, 9, 4.45],
         pasch: ["Georg Pasch", "Wittenberg", "1684", 11.65, 9, 4.45],
         varignon: ["Pierre Varignon", "Caen", "1682", 2.35, 10, 4.45],
         jacobb: ["Jacob Bernoulli", "Basel", "1684", 7.0, 10, 4.45],
@@ -761,15 +765,20 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         vertical("erpenius", "golius");
         vertical("golius", "schooten");
         vertical("schooten", "huygens");
-        vertical("huygens", "leibniz");
-        vertical("leibniz", "malebranche");
-        vertical("malebranche", "jacobb");
+        branch("rheticus", "steinmetz");
+        vertical("steinmetz", "meurer");
+        vertical("meurer", "muller");
+        vertical("muller", "weigel");
+        vertical("weigel", "leibniz");
+        branch("huygens", "leibniz", { offset: -0.19 });
+        branch("leibniz", "malebranche");
+        branch("malebranche", "jacobb");
         vertical("jacobb", "johannb");
         vertical("johannb", "euler");
         vertical("euler", "lagrange");
         vertical("lagrange", "fourier");
 
-        branch("malebranche", "varignon");
+        vertical("malebranche", "varignon");
         vertical("varignon", "caron");
         vertical("caron", "dalembert");
         vertical("dalembert", "laplace");
