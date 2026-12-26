@@ -360,6 +360,8 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 
     // Name, institution, year, horizontal center, row, box width.
     const data = {
+        razi: ["Fakhr al-Din al-Razi", "Herat", "1203", 11.65, -3, 4.45],
+        misri: ["Qutb al-Din al-Misri", "Nishapur", "1215", 11.65, -2, 4.45],
         natili: ["Abu Abdallah al-Natili", "Bukhara", "990", 2.35, -7, 4.45],
         masihi: ["Abu Sahl al-Masihi", "Khwarazm", "996", 7, -7, 4.45],
         sina: ["Ibn Sīnā", "Bukhara", "997", 2.35, -6, 4.45],
@@ -494,6 +496,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     }
 
     const chains = [
+        "razi misri nasir",
         "natili sina bahmanyar lawkari gilani damad nasir",
         "masihi sina",
         "sharaf ibnyunus nasir bukhari chioniadis bryennios metochites palamas kabasilas kydones chrysoloras guarino",
@@ -509,7 +512,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     ];
     // Offset the incoming arrow from the center when two teachers share a student.
     const ports = {
-        "masihi-sina": 0.55, "ibnyunus-nasir": 0.55,
+        "misri-nasir": 1.10, "masihi-sina": 0.55, "ibnyunus-nasir": 0.55,
         "conversini-guarino": 0.55, "barzizza-vittorino": 0.55, 
         "volmar-rheticus": -0.55, "leibniz-jacobb": 0.55,
         "bessarion-lascaris": 0.55, "bessarion-regiomontanus": -0.55,
@@ -550,7 +553,11 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 const key = ids[i - 1] + "-" + ids[i];
                 const end = to.x + (ports[key] || 0) * scale;
                 const bend = turnNearStudent.has(key) ? to.top - gap / 2
-                    : from.bottom + gap * (key === "gauss-gerling" ? 0.78 : 0.5);
+                    : from.bottom + gap * (
+                        key === "gauss-gerling" ? 0.78 :
+                        key === "ibnyunus-nasir" ? 0.25 :
+                        key === "misri-nasir" ? 0.75 : 0.5
+                    );
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 let points;
                 if (from.y === to.y) {
@@ -581,6 +588,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 The lineage from Natili to Sīnā was based on Gohlman’s <a href="https://books.google.com/books?vid=ISBN087395226X">Book</a>.
 The lineage from Masihi to Sīnā was based on Taghavi-Shirazi et al.’s <a href="https://doi.org/10.1177/0967772017720372">Article</a>.
 The lineage from Sīnā to Nasir was based on Bdaiwi’s <a href="https://doi.org/10.1080/23801883.2022.2163915">Article</a>.
+The lineage from Razi to Nasir was based on al-Rahim’s <a href="https://religiousstudies.as.virginia.edu/sites/religiousstudies.as.virginia.edu/files/inline-files/al-Rahim.%2C%20A.H.%2C%20Twelver-Shi%27i%20Reception%20of%20Avicenna.pdf">Article</a>.
 The lineages from Sharaf to Kydones and from Oresme, Gemistos, and Dobschütz to Copernicus were based on Bultheel’s <a href="https://people.cs.kuleuven.be/~adhemar.bultheel/genealogy/">Mathematical Genealogy</a>.
 The lineage from Buridan to Oresme was based on Strick’s <a href="https://mathshistory.st-andrews.ac.uk/Strick/oresme.pdf">biography of Oresme</a>.
 The lineage from Virgilio to Moglio was based on Cesareo’s <a href="https://repositorio.uam.es/server/api/core/bitstreams/262b4a61-f8f7-4c19-944a-319b3ab1e530/content">Thesis</a>.
