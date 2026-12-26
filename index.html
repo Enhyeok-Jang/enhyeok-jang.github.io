@@ -456,6 +456,10 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         schwarz: ["Karl Hermann Amandus Schwarz", "Berlin", "1864", 11.65, 33, 4.45],
         lindemann: ["Carl Louis Ferdinand von Lindemann", "Erlangen-Nürnberg", "1873", 2.35, 31, 4.45],
         sommerfeld: ["Arnold Johannes Wilhelm Sommerfeld", "Königsberg", "1891", 2.35, 32, 4.45],
+        weierstrass: ["Karl Theodor Wilhelm Weierstrass", "Königsberg", "1854", 7, 30, 4.45],
+        konigsberger: ["Leo Königsberger", "Berlin", "1860", 7, 31, 4.45],
+        konig: ["Julius König", "Heidelberg", "1870", 7, 32, 4.45],
+        kurschak: ["József Kürschák", "Budapest", "1890", 7, 33, 4.45],
         fejer: ["Lipót Fejér", "Budapest", "1902", 7, 34, 4.45],
         epstein: ["Paul Sophus Epstein", "LMU München", "1914", 2.35, 33, 4.45],
         hrobertson: ["Howard Percy Robertson", "Caltech", "1925", 2.35, 34, 4.45],
@@ -467,13 +471,13 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         gaudiot: ["Jean-Luc Gaudiot", "UCLA", "1982", 2.35, 38, 4.45],
         burger: ["Douglas C. Burger", "UW–Madison", "1998", 7, 37, 4.45],
         sethumadhavan: ["Lakshminarasimhan Sethumadhavan", "UT Austin", "2007", 7, 38, 4.45],
-        ro: ["Won Woo Ro", "USC", "2004", 7, 39, 4.45],
+        ro: ["Won Woo Ro", "USC", "2004", 2.35, 39, 4.45],
         jang: ["Enhyeok Jang", "Yonsei", "2027", 7, 40, 4.45],
         polya: ["George Pólya", "Budapest", "1912", 11.65, 35, 4.45],
         newell: ["Allen Newell", "Carnegie Mellon", "1957", 11.65, 36, 4.45],
         gupta: ["Anoop Gupta", "Carnegie Mellon", "1985", 11.65, 37, 4.45],
         martonosi: ["Margaret Martonosi", "Stanford", "1994", 11.65, 38, 4.45],
-        huang: ["Yipeng Huang", "Columbia", "2018", 11.65, 39, 4.45]
+        huang: ["Yipeng Huang", "Columbia", "2018", 7, 39, 4.45]
     };
     for (const entry of Object.values(data)) {
         entry[4] += 7;
@@ -523,6 +527,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "malebranche jacobb johannb euler lagrange fourier dirichlet",
         "lagrange poisson", "gauss gerling plucker klein",
         "leibniz jacobb", "gemistos bessarion", "burger sethumadhavan huang",
+        "weierstrass konigsberger konig kurschak fejer",
         "fejer polya newell gupta martonosi huang jang"
     ];
     // Offset the incoming arrow from the center when two teachers share a student.
@@ -536,8 +541,8 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "lagrange-poisson": 0.55, "fourier-dirichlet": 0.55,
         "gauss-gerling": 0.15, "plucker-klein": 0.55,
         "jrobertson-ercegovac": 0, "gillies-ercegovac": 0.55,
-        "gaudiot-ro": -0.55, "sethumadhavan-huang": -0.55,
-        "huang-jang": 0.60
+        "schwarz-fejer": 0.55, "martonosi-huang": 0.55,
+        "ro-jang": -0.55
     };
     const turnNearStudent = new Set(["bessarion-lascaris", "plucker-klein"]);
     const lastRow = Math.max(...Object.values(data).map(entry => entry[4]));
