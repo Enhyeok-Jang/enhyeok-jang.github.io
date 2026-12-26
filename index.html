@@ -569,9 +569,9 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 const end = to.x + (ports[key] || 0) * scale;
                 const bend = turnNearStudent.has(key) ? to.top - gap / 2
                     : from.bottom + gap * (
-                        key === "gauss-gerling" ? 0.78 :
+                        key === "gauss-gerling" ? 0.50 :
                         key === "ibnyunus-nasir" ? 0.25 :
-                        key === "misri-nasir" ? 0.75 : 0.5
+                        key === "misri-nasir" ? 0.50 : 0.5
                     );
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 const points = [[start, from.bottom]];
