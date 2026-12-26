@@ -360,6 +360,8 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 
     // Name, institution, year, horizontal center, row, box width.
     const data = {
+        natili: ["Abu Abdallah al-Natili", "Bukhara", "990", 2.35, -7, 4.45],
+        masihi: ["Abu Sahl al-Masihi", "Khwarazm", "996", 7, -7, 4.45],
         sina: ["Ibn Sīnā", "Bukhara", "997", 2.35, -6, 4.45],
         bahmanyar: ["Bahmanyar ibn Marzuban", "Isfahan", "1024", 2.35, -5, 4.45],
         lawkari: ["Abu al-Abbas al-Lawkari", "Marv", "1109", 2.35, -4, 4.45],
@@ -459,7 +461,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         jang: ["Enhyeok Jang", "Yonsei", "2027", 7.0, 40, 6.25]
     };
     for (const entry of Object.values(data)) {
-        entry[4] += 6;
+        entry[4] += 7;
     }
     const anchors = {
         ro: "ancestor-won-woo-ro",
@@ -492,7 +494,8 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     }
 
     const chains = [
-        "sina bahmanyar lawkari gilani damad nasir",
+        "natili sina bahmanyar lawkari gilani damad nasir",
+        "masihi sina",
         "sharaf ibnyunus nasir bukhari chioniadis bryennios metochites palamas kabasilas kydones chrysoloras guarino",
         "virgilio moglio conversini guarino", "buridan oresme langenstein",
         "guarino vittorino gazes chalcocondyles lascaris bude toussain turnebe scaliger erpenius golius schooten huygens leibniz malebranche varignon caron dalembert laplace poisson dirichlet lipschitz klein lindemann sommerfeld epstein hrobertson taub jrobertson ercegovac gaudiot ro jang",
@@ -506,7 +509,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     ];
     // Offset the incoming arrow from the center when two teachers share a student.
     const ports = {
-        "ibnyunus-nasir": 0.55,
+        "masihi-sina": 0.55, "ibnyunus-nasir": 0.55,
         "conversini-guarino": 0.55, "barzizza-vittorino": 0.55, 
         "volmar-rheticus": -0.55, "leibniz-jacobb": 0.55,
         "bessarion-lascaris": 0.55, "bessarion-regiomontanus": -0.55,
