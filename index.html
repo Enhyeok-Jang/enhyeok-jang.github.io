@@ -360,6 +360,9 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 
     // Name, institution, year, horizontal center, row, box width.
     const data = {
+        sharaf: ["Sharaf al-Din al-Tusi", "Damascus", "1165", 2.35, -3, 4.45],
+        ibnyunus: ["Kamal al-Din Ibn Yunus", "Mosul", "1170", 2.35, -2, 4.45],
+        nasir: ["Nasir al-Din al-Tusi", "Mosul", "1233", 2.35, -1, 4.45],
         bukhari: ["Shams al-Din al-Bukhari", "Tabriz", "1293", 2.35, 0, 4.45],
         chioniadis: ["Gregory Chioniadis", "Ilkhanid Court, Tabriz", "1296", 2.35, 1, 4.45],
         bryennios: ["Manuel Bryennios", "Constantinople", "1300", 2.35, 2, 4.45],
@@ -449,6 +452,9 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         ro: ["Won Woo Ro", "USC", "2004", 7.0, 39, 6.25],
         jang: ["Enhyeok Jang", "Yonsei", "2027", 7.0, 40, 6.25]
     };
+    for (const entry of Object.values(data)) {
+        entry[4] += 3;
+    }
     const anchors = {
         ro: "ancestor-won-woo-ro",
         gaudiot: "ancestor-jean-luc-gaudiot",
@@ -480,7 +486,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     }
 
     const chains = [
-        "bukhari chioniadis bryennios metochites palamas kabasilas kydones chrysoloras guarino",
+        "sharaf ibnyunus nasir bukhari chioniadis bryennios metochites palamas kabasilas kydones chrysoloras guarino",
         "moglio conversini guarino", "buridan oresme langenstein",
         "guarino vittorino gazes chalcocondyles lascaris bude toussain turnebe scaliger erpenius golius schooten huygens leibniz malebranche varignon caron dalembert laplace poisson dirichlet lipschitz klein lindemann sommerfeld epstein hrobertson taub jrobertson ercegovac gaudiot ro jang",
         "langenstein gmunden peuerbach regiomontanus novara copernicus rheticus peucer brahe kepler rhode notnagel quenstedt walther pasch planer hausen kaestner pfaff gauss bessel scherk kummer schwarz fejer vonneumann gillies ercegovac",
@@ -561,7 +567,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 
 <section id="academic-genealogy-acknowledgments">
 <h3>Acknowledgments</h3>
-The lineages from al-Bukhari to Kydones and from Oresme, Gemistos, and Dobschütz to Copernicus were based on Bultheel’s <a href="https://people.cs.kuleuven.be/~adhemar.bultheel/genealogy/">Mathematical Genealogy</a>.
+The lineages from al-Tusi to Kydones and from Oresme, Gemistos, and Dobschütz to Copernicus were based on Bultheel’s <a href="https://people.cs.kuleuven.be/~adhemar.bultheel/genealogy/">Mathematical Genealogy</a>.
 The lineage from Buridan to Oresme was based on Strick’s <a href="https://mathshistory.st-andrews.ac.uk/Strick/oresme.pdf">biography of Oresme</a>.
 The lineage from Moglio to Conversini was based on Kohl’s <a href="https://www.treccani.it/enciclopedia/giovanni-conversini_(Dizionario-Biografico)/">biography of Conversini</a>.
 The lineages from Kydones, Conversini, Barzizza, and Bessarion to Budé were based on Demaine’s <a href="https://erikdemaine.org/family/">Academic Family</a>.
