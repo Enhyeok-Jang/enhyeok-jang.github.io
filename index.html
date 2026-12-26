@@ -362,6 +362,10 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 
     // Name, institution, year, horizontal center, row, box width.
     const data = {
+        ghazali: ["Abu Hamid al-Ghazali", "Nishapur Nizamiyya", "1085", 11.65, -6, 4.45],
+        naysaburi: ["Muhammad ibn Yahya al-Naysaburi", "Nishapur Nizamiyya", "1153", 11.65, -5, 4.45],
+        jili: ["Majd al-Din al-Jili", "Maragha", "1175", 11.65, -4, 4.45],
+        diya: ["Diya al-Din Umar al-Makki", "Rayy", "1164", 7, -4, 4.45],
         razi: ["Fakhr al-Din al-Razi", "Herat", "1203", 11.65, -3, 4.45],
         misri: ["Qutb al-Din al-Misri", "Nishapur", "1215", 11.65, -2, 4.45],
         natili: ["Abu Abdallah al-Natili", "Bukhara", "990", 2.35, -7, 4.45],
@@ -498,7 +502,8 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     }
 
     const chains = [
-        "razi misri nasir",
+        "ghazali naysaburi jili razi misri nasir",
+        "diya razi",
         "natili sina bahmanyar lawkari gilani damad nasir",
         "masihi sina",
         "sharaf ibnyunus nasir bukhari chioniadis bryennios metochites palamas kabasilas kydones chrysoloras guarino",
@@ -514,6 +519,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     ];
     // Offset the incoming arrow from the center when two teachers share a student.
     const ports = {
+        "diya-razi": -0.55,
         "misri-nasir": 1.10, "masihi-sina": 0.55, "ibnyunus-nasir": 0.55,
         "conversini-guarino": 0.55, "barzizza-vittorino": 0.55, 
         "volmar-rheticus": -0.55, "leibniz-jacobb": 0.55,
