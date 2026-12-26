@@ -462,6 +462,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         konig: ["Julius König", "Heidelberg", "1870", 7, 32, 4.45],
         kurschak: ["József Kürschák", "Budapest", "1890", 7, 33, 4.45],
         fejer: ["Lipót Fejér", "Budapest", "1902", 7, 34, 4.45],
+        eotvos: ["Loránd Eötvös", "Heidelberg", "1870", 11.65, 34, 4.45],
         epstein: ["Paul Sophus Epstein", "LMU München", "1914", 2.35, 33, 4.45],
         hrobertson: ["Howard Percy Robertson", "Caltech", "1925", 2.35, 34, 4.45],
         vonneumann: ["John von Neumann", "Budapest", "1926", 7, 35, 4.45],
@@ -528,7 +529,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "malebranche jacobb johannb euler lagrange fourier dirichlet",
         "lagrange poisson", "gauss gerling plucker klein",
         "leibniz jacobb", "gemistos bessarion", "burger sethumadhavan huang",
-        "weierstrass konigsberger konig kurschak fejer",
+        "weierstrass konigsberger konig kurschak fejer", "eotvos polya",
         "fejer polya newell gupta martonosi huang jang"
     ];
     // Offset the incoming arrow from the center when two teachers share a student.
@@ -542,7 +543,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "lagrange-poisson": 0.55, "fourier-dirichlet": 0.55,
         "gauss-gerling": 0.15, "plucker-klein": 0.55,
         "jrobertson-ercegovac": 0, "gillies-ercegovac": 0.55,
-        "schwarz-fejer": 0.55, "martonosi-huang": 0.55,
+        "schwarz-fejer": 0.55, "martonosi-huang": 0.55, "eotvos-polya": 0.55,
         "ro-jang": -0.55
     };
     const turnNearStudent = new Set(["bessarion-lascaris", "plucker-klein"]);
@@ -575,7 +576,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
             for (let i = 1; i < ids.length; i++) {
                 const from = positions[ids[i - 1]], to = positions[ids[i]];
                 const key = ids[i - 1] + "-" + ids[i];
-                const start = from.x + (key === "fejer-polya" ? 0.60 * scale : 0);
+                const start = from.x + (key === "fejer-polya" ? 0.60 * scale : key === "eotvos-polya" ? 0.55 * scale : 0);
                 const end = to.x + (ports[key] || 0) * scale;
                 const bend = turnNearStudent.has(key) ? to.top - gap / 2
                     : from.bottom + gap * (
