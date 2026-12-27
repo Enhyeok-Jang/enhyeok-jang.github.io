@@ -474,10 +474,10 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         schwarz: ["Karl Hermann Amandus Schwarz", "Berlin", "1864", 11.65, 33, 4.45],
         lindemann: ["Carl Louis Ferdinand von Lindemann", "Erlangen-Nürnberg", "1873", 2.35, 31, 4.45],
         sommerfeld: ["Arnold Johannes Wilhelm Sommerfeld", "Königsberg", "1891", 2.35, 32, 4.45],
-        weierstrass: ["Karl Theodor Wilhelm Weierstrass", "Königsberg", "1854", 7, 30, 4.45],
-        konigsberger: ["Leo Königsberger", "Berlin", "1860", 7, 31, 4.45],
-        konig: ["Julius König", "Heidelberg", "1870", 7, 32, 4.45],
-        kurschak: ["József Kürschák", "Budapest", "1890", 7, 33, 4.45],
+        hegel: ["Georg Wilhelm Friedrich Hegel", "Tübingen", "1790", 7, 30, 4.45],
+        jacobi: ["Carl Gustav Jacob Jacobi", "Berlin", "1825", 7, 31, 4.45],
+        kirchhoff: ["Gustav Robert Kirchhoff", "Königsberg", "1847", 7, 32, 4.45],
+        eotvos: ["Loránd Eötvös", "Heidelberg", "1870", 7, 33, 4.45],
         fejer: ["Lipót Fejér", "Budapest", "1902", 7, 34, 4.45],
         shannon: ["Claude Elwood Shannon", "MIT", "1940", 11.65, 34, 4.45],
         epstein: ["Paul Sophus Epstein", "LMU München", "1914", 2.35, 33, 4.45],
@@ -499,8 +499,18 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         huang: ["Yipeng Huang", "Columbia", "2018", 7, 39, 4.45],
         liang: ["Zhiding Liang", "Notre Dame", "2024", 11.65, 39, 4.45]
     };
-    // One compact achievement line per person.
+    // Compact achievements; exceptionally, multiple lines are supported.
     const achievements = {
+        hegel: ["German Idealism; Dialectics; Phenomenology of Spirit"],
+        lindemann: ["Proof of π Transcendence"],
+        jacobi: ["Jacobian; Elliptic Functions; Hamilton–Jacobi Equation"],
+        scherk: ["Scherk Minimal Surfaces"],
+        sommerfeld: ["Bohr–Sommerfeld Model; Fine-Structure Constant"],
+        kirchhoff: ["Kirchhoff's Circuit & Radiation Laws; Spectroscopy"],
+        kummer: ["Ideal Numbers; Algebraic Number Theory"],
+        epstein: ["Quantum Theory of Stark Effect; Epstein–Plesset Equation"],
+        eotvos: ["Equivalence Principle Experiment; Eötvös Torsion Balance"],
+        schwarz: ["Cauchy–Schwarz Inequality; Schwarz Lemma & Reflection"],
         hrobertson: ["Robertson Metric/Effect/Inequality; NATO SACEUR Advisor"],
         fejer: ["Fejér's Theorem & Kernel; Paul Erdős' Advisor"],
         shannon: ["Father of Information Theory; Boolean Circuit Design"],
@@ -584,7 +594,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "gemistos bessarion",
         "consul langenstein", "hermonymos bude", "bianchini novara",
         "bedwell erpenius", "calixt quenstedt", "strauch walther",
-        "weierstrass konigsberger konig kurschak fejer",
+        "hegel jacobi kirchhoff eotvos fejer",
         "gupta martonosi huang jang", "shannon clliu cong leihe yiyushi liang jang"
     ];
     // Offset the incoming arrow from the center when two teachers share a student.
@@ -607,29 +617,36 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     const turnNearStudent = new Set(["bessarion-lascaris", "plucker-klein", "schwarz-fejer"]);
     const lastRow = Math.max(...Object.values(data).map(entry => entry[4]));
 
-    // Only rows containing achievements gain extra height.
-    const achievementRows = new Set(Object.keys(achievements)
-        .filter(id => data[id]).map(id => data[id][4]));
+    // Reserve only as much height as the tallest box in each row requires.
+    const achievementRows = new Map();
+    for (const [id, lines] of Object.entries(achievements)) {
+        if (!data[id]) continue;
+        const row = data[id][4];
+        achievementRows.set(row, Math.max(achievementRows.get(row) || 0, lines.length));
+    }
     function render() {
         const scale = stage.clientWidth / 14;
         if (!scale) return;
         const step = 0.66 * scale, height = 0.36 * scale;
         const gap = step - height;
-        const achievementHeight = 0.65 * scale;
-        const extraHeight = achievementHeight - height;
-        const rowOffset = row => [...achievementRows]
-            .filter(r => r < row).length * extraHeight;
-        stage.style.height = ((lastRow + 1) * step
-            + achievementRows.size * extraHeight) + "px";
+        const heightFor = count => count ? (0.65 + 0.24 * (count - 1)) * scale : height;
+        const rowHeights = [], rowOffsets = [];
+        let extra = 0;
+        for (let row = 0; row <= lastRow; row++) {
+            rowOffsets[row] = extra;
+            rowHeights[row] = heightFor(achievementRows.get(row) || 0);
+            extra += rowHeights[row] - height;
+        }
+        stage.style.height = ((lastRow + 1) * step + extra) + "px";
         const positions = {};
         for (const [id, entry] of Object.entries(data)) {
             const [, , , center, row, width] = entry;
             const { box, label, details } = nodes[id];
-            const rowHeight = achievementRows.has(row) ? achievementHeight : height;
-            const boxHeight = details.length ? achievementHeight : height;
+            const rowHeight = rowHeights[row];
+            const boxHeight = heightFor(details.length);
             const x = center * scale;
-            const top = (row + 0.5) * step - height / 2
-                + rowOffset(row) + (rowHeight - boxHeight) / 2;
+            const rowTop = (row + 0.5) * step - height / 2 + rowOffsets[row];
+            const top = rowTop + (rowHeight - boxHeight) / 2;
             Object.assign(box.style, {
                 left: (x - width * scale / 2) + "px", top: top + "px",
                 width: width * scale + "px", height: boxHeight + "px",
@@ -644,7 +661,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 const lineFit = Math.min(1, (box.clientWidth - 8) / line.getBoundingClientRect().width);
                 line.style.transform = "scale(" + lineFit + ")";
             }
-            positions[id] = { x, top, bottom: top + boxHeight, left: x - width * scale / 2, right: x + width * scale / 2, y: top + boxHeight / 2 };
+            positions[id] = { x, top, bottom: top + boxHeight, rowTop, rowBottom: rowTop + rowHeight, left: x - width * scale / 2, right: x + width * scale / 2, y: top + boxHeight / 2 };
         }
         wires.replaceChildren();
         for (const chain of chains) {
@@ -655,8 +672,8 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 const key = ids[i - 1] + "-" + ids[i];
                 const start = from.x + (key === "bedwell-erpenius" ? -0.55 * scale : key === "strauch-walther" ? 0.55 * scale : 0);
                 const end = to.x + (ports[key] || 0) * scale;
-                const bend = turnNearStudent.has(key) ? to.top - gap / 2
-                    : from.bottom + gap * (
+                const bend = turnNearStudent.has(key) ? to.rowTop - gap / 2
+                    : from.rowBottom + gap * (
                         key === "ibnyunus-nasir" ? 0.25 :
                         key === "misri-nasir" ? 0.50 : 0.5
                     );
@@ -677,6 +694,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 })();
 </script>
 </section>
+
 
 <!--
 <section id="academic-genealogy-acknowledgments">
