@@ -447,14 +447,14 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         fourier: ["Jean-Baptiste Joseph Fourier", "ENS", "1795", 7.0, 27, 4.45],
         gauss: ["Carl Friedrich Gauss", "Helmstedt", "1799", 11.65, 27, 4.45],
         gerling: ["Christian Ludwig Gerling", "Göttingen", "1812", 7.0, 28, 4.45],
-        bessel: ["Friedrich Wilhelm Bessel", "Göttingen", "1811", 11.65, 30, 4.45],
+        bessel: ["Friedrich Wilhelm Bessel", "Göttingen", "1811", 11.65, 28, 4.45],
         dirichlet: ["Gustav Peter Lejeune Dirichlet", "Bonn", "1827", 2.35, 28, 4.45],
         plucker: ["Julius Plücker", "Marburg", "1823", 7.0, 29, 4.45],
-        scherk: ["Heinrich Ferdinand Scherk", "Berlin", "1823", 11.65, 31, 4.45],
+        scherk: ["Heinrich Ferdinand Scherk", "Berlin", "1823", 11.65, 29, 4.45],
         lipschitz: ["Rudolf Otto Sigismund Lipschitz", "Berlin", "1853", 2.35, 29, 4.45],
-        kummer: ["Ernst Eduard Kummer", "Halle-Wittenberg", "1831", 11.65, 32, 4.45],
+        kummer: ["Ernst Eduard Kummer", "Halle-Wittenberg", "1831", 11.65, 30, 4.45],
         klein: ["Christian Felix Klein", "Bonn", "1868", 2.35, 30, 4.45],
-        schwarz: ["Karl Hermann Amandus Schwarz", "Berlin", "1864", 11.65, 33, 4.45],
+        schwarz: ["Karl Hermann Amandus Schwarz", "Berlin", "1864", 11.65, 31, 4.45],
         lindemann: ["Carl Louis Ferdinand von Lindemann", "Erlangen-Nürnberg", "1873", 2.35, 31, 4.45],
         sommerfeld: ["Arnold Johannes Wilhelm Sommerfeld", "Königsberg", "1891", 2.35, 32, 4.45],
         weierstrass: ["Karl Theodor Wilhelm Weierstrass", "Königsberg", "1854", 7, 30, 4.45],
@@ -546,7 +546,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "schwarz-fejer": 0.55, "martonosi-huang": 0.55, "eotvos-polya": 0.55,
         "ro-jang": -0.55
     };
-    const turnNearStudent = new Set(["bessarion-lascaris", "plucker-klein"]);
+    const turnNearStudent = new Set(["bessarion-lascaris", "plucker-klein", "schwarz-fejer"]);
     const lastRow = Math.max(...Object.values(data).map(entry => entry[4]));
 
     function render() {
