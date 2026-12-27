@@ -423,13 +423,13 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         bude: ["Guillaume Budé", "d’Orléans", "1486", 2.35, 13, 4.45],
         copernicus: ["Nicolaus Copernicus", "Ferrara", "1503", 11.65, 15, 4.45],
         toussain: ["Jacques Toussain", "Paris", "1521", 2.35, 14, 4.45],
-        volmar: ["Johannes Volmar", "Wittenberg", "1515", 7, 15, 4.45],
+        melanchthon: ["Philipp Melanchthon", "Tübingen", "1514", 7, 15, 4.45],
         rheticus: ["Georg Joachim Rheticus", "Wittenberg", "1536", 11.65, 16, 4.45],
         turnebe: ["Adrien Turnèbe", "Collège de France", "1532", 2.35, 15, 4.45],
         peucer: ["Caspar Peucer", "Wittenberg", "1545", 11.65, 17, 4.45],
         scaliger: ["Joseph Justus Scaliger", "Collège de France", "1563", 2.35, 16, 4.45],
-        bedwell: ["William Bedwell", "Cambridge", "1588", 7, 16, 4.45],
-        steinmetz: ["Moritz Valentin Steinmetz", "Leipzig", "1567", 7.0, 17, 4.45],
+        casaubon: ["Isaac Casaubon", "Geneva", "1582", 7, 16, 4.45],
+        steinmetz: ["Moritz Steinmetz", "Leipzig", "1567", 7.0, 17, 4.45],
         brahe: ["Tycho Brahe", "Wittenberg", "1565", 11.65, 18, 4.45],
         erpenius: ["Thomas Erpenius", "Leiden", "1608", 2.35, 17, 4.45],
         meurer: ["Christoph Meurer", "Leipzig", "1582", 7.0, 18, 4.45],
@@ -501,6 +501,18 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     };
     // Compact achievements; exceptionally, multiple lines are supported.
     const achievements = {
+        turnebe: ["Royal Greek Printer; Classical Philology & Textual Criticism"],
+        melanchthon: ["Protestant Reformation Leader; Augsburg Confession; Praeceptor Germaniae"],
+        copernicus: ["Heliocentric Model; Copernican Revolution; Copernicus–Gresham Law"],
+        scaliger: ["Julian Period Inventor; Scientific Chronology; Classical Philology"],
+        casaubon: ["French Royal Librarian; Dating of Corpus Hermeticum"],
+        rheticus: ["Copernican Theory Promoter; Six Trigonometric Function Tables"],
+        erpenius: ["Europe's First Scientific Arabic Grammar; Arabic Printing Pioneer"],
+        steinmetz: ["Leipzig Botanical Garden First Director; 1577 Comet Observations"],
+        peucer: ["Saxony Elector's Physician & Advisor; Mathematical Geography"],
+        golius: ["Arabic–Latin Dictionary; Apollonius Manuscripts; Leiden Observatory Founder"],
+        meurer: ["Leipzig Rector (×2); Studies on Rainbows & Tides; Euclid's Optics"],
+        brahe: ["Tychonic System; Tycho's Supernova; Uraniborg Observatory Founder"],
         schooten: ["Cartesian Geometry Pioneer; Latin Edition of Descartes' Géométrie"],
         muller: ["Leipzig Rector; Mathematical & Physical Studies of Comets"],
         kepler: ["Kepler's Laws of Planetary Motion; Keplerian Telescope"],
@@ -621,14 +633,14 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "virgilio moglio conversini guarino", "buridan oresme langenstein",
         "guarino vittorino gazes chalcocondyles lascaris bude toussain turnebe scaliger erpenius golius schooten huygens leibniz malebranche varignon caron dalembert laplace poisson dirichlet lipschitz klein lindemann sommerfeld epstein hrobertson taub jrobertson ercegovac gaudiot ro jang",
         "langenstein gmunden peuerbach regiomontanus novara copernicus rheticus peucer brahe kepler rhode notnagel quenstedt walther pasch planer hausen kaestner pfaff gauss bessel scherk kummer schwarz fejer vonneumann gillies ercegovac",
-        "barzizza vittorino", "volmar rheticus",
+        "barzizza vittorino", "melanchthon rheticus",
         "bessarion lascaris", "dobschutz copernicus",
         "rheticus steinmetz meurer muller weigel leibniz",
         "malebranche jacobb johannb euler lagrange fourier dirichlet",
         "lagrange poisson", "cauchy plucker klein",
         "gemistos bessarion",
         "consul langenstein", "hermonymos bude", "bianchini novara",
-        "bedwell erpenius", "vossius conring walther",
+        "casaubon erpenius", "vossius conring walther",
         "hegel jacobi kirchhoff eotvos fejer",
         "gupta martonosi huang jang", "shannon clliu cong leihe yiyushi liang jang"
     ];
@@ -637,10 +649,10 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "diya-razi": -0.55,
         "misri-nasir": 1.10, "masihi-sina": 0.55, "ibnyunus-nasir": 0.55,
         "conversini-guarino": 0.55, "barzizza-vittorino": 0.55, 
-        "volmar-rheticus": -0.55,
+        "melanchthon-rheticus": -0.55,
         "bessarion-lascaris": 0.55,
         "consul-langenstein": -0.55, "hermonymos-bude": 0.55,
-        "bianchini-novara": -0.55, "bedwell-erpenius": 0.55,
+        "bianchini-novara": -0.55, "casaubon-erpenius": 0.55,
         "conring-walther": -0.55,
         "dobschutz-copernicus": -0.55, "weigel-leibniz": 0.55,
         "lagrange-poisson": 0.55, "fourier-dirichlet": 0.55,
@@ -705,7 +717,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 const from = positions[ids[i - 1]], to = positions[ids[i]];
                 if (!from || !to) continue; // Skip edges to hidden ancestors.
                 const key = ids[i - 1] + "-" + ids[i];
-                const start = from.x + (key === "bedwell-erpenius" ? -0.55 * scale : key === "conring-walther" ? 0.55 * scale : 0);
+                const start = from.x + (key === "casaubon-erpenius" ? -0.55 * scale : key === "conring-walther" ? 0.55 * scale : 0);
                 const end = to.x + (ports[key] || 0) * scale;
                 const bend = turnNearStudent.has(key) ? to.rowTop - gap / 2
                     : from.rowBottom + gap * (
