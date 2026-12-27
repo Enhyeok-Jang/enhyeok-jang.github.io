@@ -446,7 +446,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         calixt: ["Georg Calixt", "Helmstedt", "1614", 7, 21, 4.45],
         walther: ["Michael Walther der Jüngere", "Wittenberg", "1659", 11.65, 23, 4.45],
         malebranche: ["Nicolas Malebranche", "La Marche", "1656", 2.35, 22, 4.45],
-        strauch: ["Aegidius Strauch II", "Wittenberg", "1651", 7, 22, 4.45],
+        conring: ["Hermann Conring", "Helmstedt", "1636", 7, 22, 4.45],
         pasch: ["Georg Pasch", "Wittenberg", "1684", 11.65, 24, 4.45],
         varignon: ["Pierre Varignon", "Caen", "1682", 2.35, 23, 4.45],
         jacobb: ["Jacob Bernoulli", "Basel", "1684", 7.0, 23, 4.45],
@@ -463,7 +463,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         poisson: ["Siméon Denis Poisson", "École Polytechnique", "1800", 2.35, 27, 4.45],
         fourier: ["Jean-Baptiste Joseph Fourier", "ENS", "1795", 7.0, 27, 4.45],
         gauss: ["Carl Friedrich Gauss", "Helmstedt", "1799", 11.65, 29, 4.45],
-        gerling: ["Christian Ludwig Gerling", "Göttingen", "1812", 7.0, 28, 4.45],
+        cauchy: ["Augustin-Louis Cauchy", "École Polytechnique", "1807", 7.0, 28, 4.45],
         bessel: ["Friedrich Wilhelm Bessel", "Göttingen", "1811", 11.65, 30, 4.45],
         dirichlet: ["Gustav Peter Lejeune Dirichlet", "Bonn", "1827", 2.35, 28, 4.45],
         plucker: ["Julius Plücker", "Marburg", "1823", 7.0, 29, 4.45],
@@ -501,6 +501,15 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     };
     // Compact achievements; exceptionally, multiple lines are supported.
     const achievements = {
+        malebranche: ["Occasionalism; Vision in God"],
+        conring: ["German Legal History Pioneer; Queen Christina's Physician"],
+        quenstedt: ["Lutheran Orthodoxy; Theologia Didactico-Polemica"],
+        varignon: ["Varignon's Parallelogram & Moment Theorems"],
+        jacobb: ["Law of Large Numbers; Bernoulli Numbers"],
+        walther: ["University of Wittenberg Rector (Twice)"],
+        caron: ["Mathematics Professor at Mazarin; D'Alembert's Teacher"],
+        johannb: ["Brachistochrone Problem; L'Hôpital's Rule"],
+        pasch: ["De Curiosis Hujus Seculi Inventis; Kiel Philosophy Professor"],
         dalembert: ["D'Alembert's Principle; Wave Equation; Encyclopédie"],
         euler: ["Euler's Formula & Identity; Graph Theory Founder"],
         planer: ["University of Wittenberg Rector"],
@@ -511,7 +520,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         fourier: ["Fourier Series & Transform; Heat Equation"],
         kaestner: ["Foundations of Geometry; Göttingen Observatory Director"],
         dirichlet: ["Dirichlet's Theorem; L-Functions; Boundary Conditions"],
-        gerling: ["1820 Solar Eclipse Prediction; Geodetic Triangulation"],
+        cauchy: ["Cauchy–Schwarz Inequality; Cauchy Integral Theorem; Cauchy Sequences"],
         pfaff: ["Pfaffian Systems; Pfaff's Problem"],
         lipschitz: ["Lipschitz Continuity; Clifford Algebras & Spin Groups"],
         plucker: ["Plücker Coordinates & Equations; Cathode-Ray Experiments"],
@@ -565,7 +574,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         sommerfeld: "ancestor-arnold-sommerfeld",
         klein: "ancestor-felix-klein",
         plucker: "ancestor-julius-pluecker",
-        gerling: "ancestor-christian-ludwig-gerling",
+        cauchy: "ancestor-augustin-louis-cauchy",
         gauss: "ancestor-carl-friedrich-gauss"
     };
     const nodes = {};
@@ -607,10 +616,10 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "bessarion lascaris", "dobschutz copernicus",
         "rheticus steinmetz meurer muller weigel leibniz",
         "malebranche jacobb johannb euler lagrange fourier dirichlet",
-        "lagrange poisson", "gerling plucker klein",
+        "lagrange poisson", "cauchy plucker klein",
         "gemistos bessarion",
         "consul langenstein", "hermonymos bude", "bianchini novara",
-        "bedwell erpenius", "calixt quenstedt", "strauch walther",
+        "bedwell erpenius", "calixt quenstedt", "conring walther",
         "hegel jacobi kirchhoff eotvos fejer",
         "gupta martonosi huang jang", "shannon clliu cong leihe yiyushi liang jang"
     ];
@@ -623,7 +632,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "bessarion-lascaris": 0.55,
         "consul-langenstein": -0.55, "hermonymos-bude": 0.55,
         "bianchini-novara": -0.55, "bedwell-erpenius": 0.55,
-        "calixt-quenstedt": -0.55, "strauch-walther": -0.55,
+        "calixt-quenstedt": -0.55, "conring-walther": -0.55,
         "dobschutz-copernicus": -0.55, "weigel-leibniz": 0.55,
         "lagrange-poisson": 0.55, "fourier-dirichlet": 0.55,
         "plucker-klein": 0.55,
@@ -687,7 +696,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 const from = positions[ids[i - 1]], to = positions[ids[i]];
                 if (!from || !to) continue; // Skip edges to hidden ancestors.
                 const key = ids[i - 1] + "-" + ids[i];
-                const start = from.x + (key === "bedwell-erpenius" ? -0.55 * scale : key === "strauch-walther" ? 0.55 * scale : 0);
+                const start = from.x + (key === "bedwell-erpenius" ? -0.55 * scale : key === "conring-walther" ? 0.55 * scale : 0);
                 const end = to.x + (ports[key] || 0) * scale;
                 const bend = turnNearStudent.has(key) ? to.rowTop - gap / 2
                     : from.rowBottom + gap * (
@@ -711,7 +720,6 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
 })();
 </script>
 </section>
-
 
 <!--
 <section id="academic-genealogy-acknowledgments">
