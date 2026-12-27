@@ -488,8 +488,14 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         huang: ["Yipeng Huang", "Columbia", "2018", 7, 39, 4.45],
         liang: ["Zhiding Liang", "Notre Dame", "2024", 11.65, 39, 4.45]
     };
-    for (const entry of Object.values(data)) {
-        entry[4] += 7;
+    // Set to -7 to restore all earlier ancestors.
+    const firstVisibleRow = 15;
+    for (const [id, entry] of Object.entries(data)) {
+        if (entry[4] < firstVisibleRow) {
+            delete data[id]; // Hide only at runtime; the source records remain intact.
+        } else {
+            entry[4] -= firstVisibleRow;
+        }
     }
     const anchors = {
         ro: "ancestor-won-woo-ro",
@@ -587,6 +593,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
             const ids = chain.split(" ");
             for (let i = 1; i < ids.length; i++) {
                 const from = positions[ids[i - 1]], to = positions[ids[i]];
+                if (!from || !to) continue; // Skip edges to hidden ancestors.
                 const key = ids[i - 1] + "-" + ids[i];
                 const start = from.x + (key === "fejer-polya" ? 0.60 * scale : key === "eotvos-polya" ? 0.55 * scale : key === "bedwell-erpenius" ? -0.55 * scale : key === "strauch-walther" ? 0.55 * scale : 0);
                 const end = to.x + (ports[key] || 0) * scale;
