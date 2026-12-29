@@ -501,6 +501,11 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     };
     // Compact achievements; exceptionally, multiple lines are supported.
     const achievements = {
+        natili: ["Arabic Revision of Dioscorides' De Materia Medica; Logic"],
+        masihi: ["Book of the Hundred; Principles of Pulse; Medical Encyclopedia"],
+        sina: ["Canon of Medicine; Book of Healing; Avicennian Philosophy"],
+        ibnyunus: ["Geometric Proofs; Circular Segment Quadrature"],
+        nasir: ["Tusi Couple; Trigonometry; Maragha Observatory Founder"],
         turnebe: ["Royal Greek Printer; Classical Philology & Textual Criticism"],
         melanchthon: ["Protestant Reformation Leader; Augsburg Confession; Praeceptor Germaniae"],
         copernicus: ["Heliocentric Model; Copernican Revolution; Copernicus–Gresham Law"],
@@ -510,7 +515,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         erpenius: ["Europe's First Scientific Arabic Grammar; Arabic Printing Pioneer"],
         steinmetz: ["Leipzig Botanical Garden First Director; 1577 Comet Observations"],
         peucer: ["Saxony Elector's Physician & Advisor; Mathematical Geography"],
-        golius: ["Arabic–Latin Dictionary; Apollonius Manuscripts; Leiden Observatory Founder"],
+        golius: ["Leiden Observatory Founder; Arabic–Latin Dictionary; Apollonius Manuscripts"],
         meurer: ["Leipzig Rector (×2); Studies on Rainbows & Tides; Euclid's Optics"],
         brahe: ["Tychonic System; Tycho's Supernova; Uraniborg Observatory Founder"],
         schooten: ["Cartesian Geometry Pioneer; Latin Edition of Descartes' Géométrie"],
@@ -579,6 +584,25 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     };
     // Set to -7 to restore all earlier ancestors.
     const firstVisibleRow = 15;
+    const compactAncestors = firstVisibleRow === 15;
+    // Display selected earlier ancestors in the five freed cells.
+    // The full historical lineage remains available when firstVisibleRow is -7.
+    if (compactAncestors) {
+        const compactPositions = {
+            natili: [2.35, 15],
+            masihi: [7, 15],
+            sina: [2.35, 16],
+            ibnyunus: [7, 16],
+            nasir: [2.35, 17]
+        };
+        for (const [id, [center, row]] of Object.entries(compactPositions)) {
+            data[id][3] = center;
+            data[id][4] = row;
+        }
+        for (const id of ["turnebe", "melanchthon", "scaliger", "casaubon", "erpenius"]) {
+            delete data[id];
+        }
+    }
     for (const [id, entry] of Object.entries(data)) {
         if (entry[4] < firstVisibleRow) {
             delete data[id]; // Hide only at runtime; the source records remain intact.
@@ -644,6 +668,9 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "hegel jacobi kirchhoff eotvos fejer",
         "gupta martonosi huang jang", "shannon clliu cong leihe yiyushi liang jang"
     ];
+    // These edges summarize existing multigenerational paths, not direct mentorship.
+    const omittedEdges = new Set(["sina-nasir", "nasir-golius"]);
+    if (compactAncestors) chains.push("sina nasir golius");
     // Offset the incoming arrow from the center when two teachers share a student.
     const ports = {
         "diya-razi": -0.55,
@@ -730,6 +757,12 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
                 points.push([end, to.top]);
                 path.setAttribute("d", points.map(([x, y], i) => (i ? "L" : "M") + x + " " + y).join(" "));
                 path.setAttribute("class", "genealogy-edge");
+                if (compactAncestors && omittedEdges.has(key)) {
+                    path.setAttribute("stroke-dasharray", "1 4");
+                    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+                    title.textContent = "Intermediate ancestors omitted";
+                    path.append(title);
+                }
                 path.setAttribute("marker-end", "url(#academic-genealogy-arrow)");
                 wires.append(path);
             }
