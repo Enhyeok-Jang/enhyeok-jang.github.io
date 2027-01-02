@@ -380,7 +380,6 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         diya: ["Diya al-Din Umar al-Makki", "Rayy", "1164", 7, -4, 4.45],
         razi: ["Fakhr al-Din al-Razi", "Herat", "1203", 11.65, -3, 4.45],
         misri: ["Qutb al-Din al-Misri", "Nishapur", "1215", 11.65, -2, 4.45],
-        natili: ["Abu Abdallah al-Natili", "Bukhara", "990", 2.35, -7, 4.45],
         masihi: ["Abu Sahl al-Masihi", "Khwarazm", "996", 7, -7, 4.45],
         sina: ["Ibn Sīnā", "Bukhara", "997", 2.35, -6, 4.45],
         bahmanyar: ["Bahmanyar ibn Marzuban", "Isfahan", "1024", 2.35, -5, 4.45],
@@ -501,7 +500,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     };
     // Compact achievements; exceptionally, multiple lines are supported.
     const achievements = {
-        natili: ["Tutoring Isagoge/Elements/Almagest; Revision of Dioscorides' Medica"],
+        khayyam: ["Quadratic & Cubic Equations; Jalali Calendar Creator; Great Scientist in Civilization VI"],
         masihi: ["Principles of Geometry; Celestial Cosmology; Lunar Eclipse Studies"],
         sina: ["Book of Healing: Physics/Cosmology/Meteorology/Geometry/Arithmetic/Astronomy"],
         ibnyunus: ["Proofs of Archimedes' & Apollonius' Lemmas; Quadrature; Number Theory"],
@@ -588,9 +587,9 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     // Display selected earlier ancestors in the five freed cells.
     // The full historical lineage remains available when firstVisibleRow is -7.
     if (compactAncestors) {
+        data.khayyam = ["Omar Khayyam", "Isfahan Observatory", "1088", 7, 15, 4.45];
         const compactPositions = {
-            natili: [2.35, 15],
-            masihi: [7, 15],
+            masihi: [2.35, 15],
             sina: [2.35, 16],
             ibnyunus: [7, 16],
             nasir: [2.35, 17]
@@ -651,7 +650,7 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
     const chains = [
         "juwayni ghazali naysaburi jili razi misri nasir",
         "diya razi",
-        "natili sina bahmanyar lawkari gilani damad nasir",
+        "sina bahmanyar lawkari gilani damad nasir",
         "masihi sina",
         "sharaf ibnyunus nasir bukhari chioniadis bryennios metochites palamas kabasilas kydones chrysoloras guarino",
         "virgilio moglio conversini guarino", "buridan oresme langenstein",
@@ -669,12 +668,12 @@ EEE4473: Embedded System Lab., Spring 2022.</p>
         "gupta martonosi huang jang", "shannon clliu cong leihe yiyushi liang jang"
     ];
     // These edges summarize existing multigenerational paths, not direct mentorship.
-    const omittedEdges = new Set(["sina-nasir", "nasir-golius"]);
-    if (compactAncestors) chains.push("sina nasir golius");
+    const omittedEdges = new Set(["sina-nasir", "nasir-golius", "khayyam-ibnyunus"]);
+    if (compactAncestors) chains.push("sina nasir golius", "khayyam ibnyunus");
     // Offset the incoming arrow from the center when two teachers share a student.
     const ports = {
         "diya-razi": -0.55,
-        "misri-nasir": 1.10, "masihi-sina": 0.55, "ibnyunus-nasir": 0.55,
+        "misri-nasir": 1.10, "masihi-sina": compactAncestors ? 0 : 0.55, "ibnyunus-nasir": 0.55,
         "conversini-guarino": 0.55, "barzizza-vittorino": 0.55, 
         "melanchthon-rheticus": -0.55,
         "bessarion-lascaris": 0.55,
